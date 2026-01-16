@@ -1,7 +1,7 @@
 {
     "selected_provider": "aliyun",
     "api_keys": {
-        "aliyun": "sk-79ccc177837541608ca643624a2b3c94"
+        "aliyun": ""
     },
     "base_urls": {
         "aliyun": "https://dashscope.aliyuncs.com/compatible-mode/v1"
