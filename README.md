@@ -1,8 +1,28 @@
-# 合规核验 Agent 运行说明
+# 合规核验 Agent
 
-本项目实现“感知—推理—行动”的合规核验智能体闭环，现已支持多厂商模型接入与知识库管理。
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)]()
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B?logo=streamlit&logoColor=white)]()
+[![Status](https://img.shields.io/badge/Status-Demo-blue)]()
+
+本项目实现“感知—推理—行动”的合规核验智能体闭环，支持多厂商大模型接入与制度知识库管理，用于演示可解释、可复现的合规核验流程。
+
+**标签（Tags）**：`合规` `金融` `规则引擎` `LLM` `Streamlit`
+
+## 目录
+
+- [一、核心功能](#一核心功能)
+- [二、环境与依赖](#二环境与依赖)
+- [三、快速开始（本地前端）](#三快速开始本地前端)
+- [四、如何撰写“业务描述”（用户提示词）进行合规查询](#四如何撰写业务描述用户提示词进行合规查询)
+- [五、制度知识库管理](#五制度知识库管理)
+- [六、规则库管理（按领域编辑）](#六规则库管理按领域编辑)
+- [七、项目结构](#七项目结构)
+- [八、常见问题](#八常见问题)
+- [九、安全与合规原则](#九安全与合规原则)
+- [十、演示建议](#十演示建议)
 
 ## 一、核心功能
+
 1. **多模型支持**：支持智谱 AI、阿里云 (Qwen)、DeepSeek、字节跳动 (Volcengine) 等主流国产大模型。
 2. **感知模块**：自动抽取非结构化业务描述中的关键事实（期限、金额、对手方等）。
 3. **推理模块**：基于规则库（CSV）进行纯逻辑判断，确保结果可解释、可复现。
@@ -10,10 +30,12 @@
 5. **知识库管理**：支持前端按领域上传、删除、预览制度文件，并在核验时检索原文片段（txt/csv）。
 
 ## 二、环境与依赖
+
 - Python 3.11+
 - 核心依赖：`openai`, `streamlit`, `pandas`
 
 ### 1. 创建虚拟环境（推荐）
+
 在项目根目录执行：
 
 ```powershell
@@ -23,6 +45,7 @@ python -m pip install -U pip
 ```
 
 ### 2. 安装依赖
+
 ```powershell
 pip install -r compliance_agent/requirements.txt
 ```
@@ -32,14 +55,19 @@ pip install -r compliance_agent/requirements.txt
 推荐使用 Streamlit 前端进行交互。
 
 ### 1. 启动服务
+
 在项目根目录下执行：
+
 ```powershell
 python -m streamlit run compliance_agent/app.py
 ```
+
 浏览器访问 `http://localhost:8501`。
 
 ### 2. 配置模型厂商（Sidebar）
+
 在左侧边栏「⚙️ 配置」区域：
+
 1. **选择模型厂商**：
    - **智谱 AI**：默认 `glm-4-plus`
    - **阿里云**：默认 `qwen-max`
@@ -58,6 +86,7 @@ python -m streamlit run compliance_agent/app.py
 4. 点击 **"初始化/重置 Agent"** 按钮确认配置。
 
 ### 3. 运行合规核验
+
 1. 在主界面「合规核验」标签页，输入业务描述（或选择示例）。
 2. 点击 **"🚀 开始合规核验"**。
 3. 查看结构化事实、核验结果及合规说明书。
@@ -69,6 +98,7 @@ python -m streamlit run compliance_agent/app.py
 ### 通用写法（推荐模板）
 
 把关键字段尽量写全（缺失会导致“无法判断”或命中错误规则）：
+
 - 业务领域/品种：外汇衍生品 / 利率互换 / 债券做市
 - 对手方类型：银行 / 券商 / 企业（尽量用这三个词之一）
 - 期限：6个月 / 1年 / 18个月（系统会换算成年）
@@ -78,13 +108,13 @@ python -m streamlit run compliance_agent/app.py
 
 ### 外汇衍生品示例
 
-```
+```text
 外汇衍生品：与一家银行开展外汇衍生品交易，期限6个月，金额100万美元，结算日期2026-03-01。
 ```
 
 ### 利率互换示例
 
-```
+```text
 利率互换：与一家企业开展利率互换交易，期限3年，金额500万人民币，交易日期2026-01-08。
 ```
 
@@ -92,7 +122,7 @@ python -m streamlit run compliance_agent/app.py
 
 做市场景建议使用固定格式，包含“出给/发”等关键字，便于稳定解析：
 
-```
+```text
 做市： 8.90Y  2471218  24江苏债37  1.955  5000  01/08+1  山西证券  出给  平安银行  发  长沙银行刘森涛
 ```
 
@@ -103,6 +133,7 @@ python -m streamlit run compliance_agent/app.py
 本项目支持管理合规制度文件，便于后续扩展 RAG（检索增强生成）功能。
 
 ### 操作指引
+
 1. 切换到主界面 **"📚 制度知识库管理"** 标签页。
 2. 在“选择知识库领域”下拉框中选择领域（外汇衍生品/利率互换/债券做市）。上传、预览、删除都只作用于该领域目录。
 3. **上传文件**：
@@ -144,7 +175,7 @@ python -m streamlit run compliance_agent/app.py
 
 1）合规并审批提示：
 
-```
+```text
 做市： 8.90Y  2471218  24江苏债37  1.955  5000  01/08+1  山西证券  出给  平安银行  发  长沙银行刘森涛
 ```
 
@@ -152,7 +183,7 @@ python -m streamlit run compliance_agent/app.py
 
 2）主体不在白名单：
 
-```
+```text
 做市： 8.90Y  【代码】25厦门国际01  收益率%  5000  01/08+1  山西证券  出给  平安银行  发  长沙银行刘森涛
 ```
 
@@ -161,12 +192,14 @@ python -m streamlit run compliance_agent/app.py
 ## 六、规则库管理（按领域编辑）
 
 在左侧边栏「制度规则管理」：
+
 - 先选择“规则领域”
 - 在表格中编辑规则（新增/修改/删除）
 - 点击“保存规则变更”
 - 保存后点击“初始化/重置 Agent”让规则重新加载
 
 规则字段说明（CSV 表头）：
+
 - `rule_id`：规则编号
 - `business_type`：业务品种（如：外汇衍生品/利率互换/做市）
 - `counterparty_type`：对手方类型（银行/券商/企业/任意）
@@ -176,6 +209,7 @@ python -m streamlit run compliance_agent/app.py
 - `risk_level`：风险等级（低/中/高）
 
 ## 七、项目结构
+
 - `compliance_agent/app.py`: Streamlit 前端入口
 - `compliance_agent/src/`: 核心源码
   - `agent.py`: Agent 主控逻辑
@@ -190,21 +224,24 @@ python -m streamlit run compliance_agent/app.py
   - `bonds/subjects.csv`: 做市域标的券到授信主体映射
 
 ## 八、常见问题
+
 - **ByteDance/Doubao 调用失败**：请确认填入的是 **Endpoint ID** 而不是模型名称。
 - **Streamlit 报错 No module named...**：请确保在正确的虚拟环境中运行（参见 `requirements.txt`）。
-- “说明生成失败”或抽取为空
-  - 检查网络与 API Key 环境变量是否正确
-  - 模型返回非标准 JSON 时可能导致抽取为空（已做基础容错）
-  - 可在 `extractor.py` 增强解析容错与兜底（关键词识别）
-- 无法判断
-  - 多为规则库无匹配导致；请在左侧选择对应领域并补充/调整规则
+- **“说明生成失败”或抽取为空**：
+  - 检查网络与 API Key 环境变量是否正确。
+  - 模型返回非标准 JSON 时可能导致抽取为空（已做基础容错）。
+  - 可在 `extractor.py` 增强解析容错与兜底（关键词识别）。
+- **无法判断**：
+  - 多为规则库无匹配导致；请在左侧选择对应领域并补充/调整规则。
 
 ## 九、安全与合规原则
-- 模型不参与合规裁决；裁决逻辑由规则模块决定
-- 所有输出需能指向具体制度条款（`regulation_ref`）
-- 仅处理 Demo 级场景与少量高风险规则
+
+- 模型不参与合规裁决；裁决逻辑由规则模块决定。
+- 所有输出需能指向具体制度条款（`regulation_ref`）。
+- 仅处理 Demo 级场景与少量高风险规则。
 
 ## 十、演示建议
+
 - 准备 3 条固定输入：
   - 合规案例（如：银行/外汇衍生品/6个月）
   - 明确违规案例（如：券商/外汇衍生品/12个月）
