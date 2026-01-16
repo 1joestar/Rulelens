@@ -80,11 +80,13 @@ class BusinessFactExtractor:
                     tenor_years = float(t[:-1])
                 except Exception:
                     pass
+            is_bond_code = False
             if re.fullmatch(r"\d{6,}", t) and bond_code is None:
                 bond_code = t
+                is_bond_code = True
             if ("债" in t or "国际" in t) and bond_name is None:
                 bond_name = t.replace("【代码】", "")
-            if t.replace(".", "", 1).isdigit():
+            if not is_bond_code and t.replace(".", "", 1).isdigit():
                 try:
                     v = float(t)
                     if yield_pct is None and v <= 100:

@@ -1,11 +1,4 @@
-# 规鉴 RuleLens — 金融合规核验引擎（规则驱动 × 知识检索 × 说明生成）
-
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](#) [![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-brightgreen)](#) [![OpenAI-Compatible](https://img.shields.io/badge/LLM-OpenAI%20Compatible-orange)](#)
-
-仓库建议
-- 仓库名：rulelens
-- 标语：规则驱动 + 知识检索的金融合规核验引擎
-- Topics：compliance, finance, rule-engine, rag, streamlit, agent, llm, knowledge-base, csv-rules
+# 合规核验 Agent 运行说明
 
 本项目实现“感知—推理—行动”的合规核验智能体闭环，现已支持多厂商模型接入与知识库管理。
 
@@ -20,7 +13,7 @@
 - Python 3.11+
 - 核心依赖：`openai`, `streamlit`, `pandas`
 
-### 1. 创建虚拟环境（推荐：venv）
+### 1. 创建虚拟环境（推荐）
 在项目根目录执行：
 
 ```powershell
@@ -29,24 +22,7 @@ python -m venv .venv_compliance_agent
 python -m pip install -U pip
 ```
 
-### 2. 使用 Anaconda/Miniconda 创建环境（可选）
-在项目根目录执行：
-
-```powershell
-conda create -n compliance_agent python=3.11 -y
-conda activate compliance_agent
-python -m pip install -U pip
-```
-
-如果提示找不到 conda 命令，请先执行一次（仅首次需要）：
-
-```powershell
-conda init powershell
-```
-
-然后关闭并重新打开 PowerShell。
-
-### 3. 安装依赖
+### 2. 安装依赖
 ```powershell
 pip install -r compliance_agent/requirements.txt
 ```
@@ -216,11 +192,6 @@ python -m streamlit run compliance_agent/app.py
 ## 八、常见问题
 - **ByteDance/Doubao 调用失败**：请确认填入的是 **Endpoint ID** 而不是模型名称。
 - **Streamlit 报错 No module named...**：请确保在正确的虚拟环境中运行（参见 `requirements.txt`）。
-- **输出说明书时页面白屏/卡死**：通常是浏览器渲染超长文本或网络请求长时间阻塞导致。处理方式：
-  - 升级依赖：`pip install -U streamlit openai`
-  - 尝试减少制度原文与说明书长度（或使用最新版本前端内置的截断与下载功能）
-  - 查看启动 Streamlit 的终端窗口是否有报错堆栈（最有用）
-  - 在浏览器按 F12 打开控制台，查看是否有前端报错
 - “说明生成失败”或抽取为空
   - 检查网络与 API Key 环境变量是否正确
   - 模型返回非标准 JSON 时可能导致抽取为空（已做基础容错）

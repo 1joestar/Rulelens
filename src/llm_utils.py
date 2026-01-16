@@ -21,4 +21,4 @@ def get_openai_client(provider: str, api_key: str, base_url: str = None) -> Open
             # Default to Zhipu if unknown or standard OpenAI
             base_url = "https://open.bigmodel.cn/api/paas/v4"
 
-    return OpenAI(api_key=api_key, base_url=base_url, timeout=60.0, max_retries=2)
+    return OpenAI(api_key=api_key, base_url=base_url)
