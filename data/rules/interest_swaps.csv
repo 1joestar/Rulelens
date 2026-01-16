@@ -1,0 +1,3 @@
+rule_id,business_type,counterparty_type,max_tenor_years,approval_allowed,regulation_ref,risk_level
+R003,利率互换,银行,5.0,True,《利率衍生品交易指引》第2条,低
+R004,利率互换,券商,2.0,True,《利率衍生品交易指引》第4条,中

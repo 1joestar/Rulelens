@@ -1,0 +1,3 @@
+rule_id,business_type,counterparty_type,max_tenor_years,approval_allowed,regulation_ref,risk_level
+R001,外汇衍生品,银行,1.0,True,《外汇衍生品交易管理办法》第3条,中
+R002,外汇衍生品,券商,0.5,False,《外汇衍生品交易管理办法》第5条,高
